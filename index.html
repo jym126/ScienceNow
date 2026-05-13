@@ -40,8 +40,10 @@
                 <p id="subtitulo">Descubre, aprende y comparte conocimiento científico.</p>
                 
                 <div class="buscador-hero">
+                    <form id="formulario-buscador-hero" onsubmit="buscar(event)">
                     <input type="text" id="input-busqueda" placeholder="¿Qué quieres encontrar?">
-                    <button class="btn" id="btn-buscar" onclick="buscar()">Buscar</button>
+                    <button class="btn" id="btn-buscar" type="submit">Buscar</button>
+                    </form>
                 </div>
             </section>
             <section class="estadísticas"> 
@@ -169,7 +171,7 @@
             </div>
         </footer>
     </div>
-    <script type="module">
+    <script>
         // Import the functions you need from the SDKs you need
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-analytics.js";

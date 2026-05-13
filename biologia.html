@@ -35,7 +35,7 @@
                 <h2 id="titulo-biologia">Biología </h2>
                 <section class="filtro-articulos">
                     <h3 id="encuentra-articulo">Encuentra el artículo perfecto</h3>
-                    <form id="formulario-buscador">
+                    <form id="formulario-buscador" onsubmit="buscar(event)">
 
                         <div class="grupo-filtro">
                             <input type="text" id="filtro-titulo" placeholder="Buscar por título...">
@@ -59,7 +59,7 @@
                            </select>
                         </div>
 
-                        <button type="submit" class="btn" onclick="buscar()">Buscar</button>
+                        <button type="submit" class="btn">Buscar</button>
 
                     </form>
                  </section>
@@ -209,5 +209,6 @@
             </div>
     </footer>
     </div>
+    <script src="script.js"></script>
 </body>
 </html>

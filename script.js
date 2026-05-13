@@ -377,21 +377,52 @@ document.addEventListener("DOMContentLoaded", () => {
     // Obtener los botones de búsqueda
     const botonesBusqueda = document.querySelectorAll(".btn");
     
-    // Función de búsqueda genérica
-    const buscar = (inputElement) => {
-        const consulta = inputElement.value.trim().toLowerCase();
-        
-        if (!consulta) {
-            alert("Por favor, escribe algo para buscar.");
-            return;
-        }
-        
-        // Aquí puedes agregar la lógica real de búsqueda, por ahora se mantiene el alert
-        alert(`Buscarías: ${consulta} (luego puedes conectar esto a un buscador real)`);
-        
-        // Limpiar el campo de entrada después de la búsqueda
-        inputElement.value = "";
-    };
+// Función de búsqueda genérica (ajustada para el formulario)
+const buscar = (event) => {
+    if (event) event.preventDefault();
+
+    // 1. Identificar qué input se está usando (Index o Biología)
+    const inputBusqueda = document.getElementById('input-busqueda') || document.getElementById('filtro-titulo');
+    
+    if (!inputBusqueda) return;
+
+    const consulta = inputBusqueda.value.toLowerCase().trim();
+
+    if (consulta === "") {
+        alert("Por favor, escribe algo para buscar.");
+        return;
+    }
+
+    // 2. Seleccionar todas las tarjetas de artículos/publicaciones de la página actual
+    // Usamos selectores comunes que compartan tus páginas (.articulo-card o .card)
+    const tarjetas = document.querySelectorAll('.articulo-card, .card');
+    let encontrados = 0;
+
+    tarjetas.forEach(tarjeta => {
+        // Buscamos el título dentro de la tarjeta (suele ser h4)
+        const tituloElemento = tarjeta.querySelector('h4');
+        
+        if (tituloElemento) {
+            const textoTitulo = tituloElemento.textContent.toLowerCase();
+
+            // 3. Comparar: ¿El título contiene lo que el usuario escribió?
+            if (textoTitulo.includes(consulta)) {
+                tarjeta.style.display = "block"; // Mostrar si coincide
+                encontrados++;
+            } else {
+                tarjeta.style.display = "none";  // Ocultar si no coincide
+            }
+        }
+    });
+
+    // 4. Feedback si no hay resultados
+    if (encontrados === 0) {
+        alert("No se encontraron publicaciones que coincidan con tu búsqueda.");
+    }
+};
+
+// Hacer la función global
+window.buscar = buscar;
 
     // Escuchar el evento 'keydown' en los campos de búsqueda
     if (inputHero) {
